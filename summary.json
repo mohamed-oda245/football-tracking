@@ -1,0 +1,61 @@
+{
+ "video": "raw/clip.mp4",
+ "frames_processed": 254,
+ "frame_stride": 2,
+ "effective_fps": 15.0,
+ "clip_seconds": 16.93,
+ "resolution": [
+  1920,
+  1080
+ ],
+ "detector": "yolov8n.pt, COCO person class, torch CPU, 1 thread",
+ "imgsz": 960,
+ "conf": 0.1,
+ "pitch_gate": "green share >= 0.35 in a patch under the box",
+ "box_height_band_px": [
+  14,
+  80
+ ],
+ "wall_seconds": 26.65,
+ "detector_seconds": 22.01,
+ "fps_wall": 9.53,
+ "fps_detector_only": 11.54,
+ "detections_after_gate": 3818,
+ "dropped_by_height_or_bottom_band": 6596,
+ "dropped_by_green_gate": 1165,
+ "detections_per_processed_frame": 15.03,
+ "tracks_created": 71,
+ "tracks_written": 56,
+ "tracks_covering_half_the_clip": 9,
+ "players_per_frame_mean": 19.06,
+ "players_per_frame_max": 24,
+ "track_length_top10": {
+  "1": 250,
+  "6": 246,
+  "10": 245,
+  "8": 243,
+  "26": 219,
+  "13": 203,
+  "20": 197,
+  "3": 186,
+  "22": 180,
+  "42": 123
+ },
+ "pixel_distance_top10": {
+  "20": 929.2,
+  "10": 912.6,
+  "13": 836.6,
+  "6": 709.8,
+  "22": 653.6,
+  "1": 646.5,
+  "8": 606.2,
+  "7": 535.5,
+  "3": 464.5,
+  "4": 420.8
+ },
+ "camera_shift_px_per_frame_mean": [
+  1.39,
+  1.67
+ ],
+ "distance_units": "pixels of the 1920x1080 frame; no pitch calibration"
+}
