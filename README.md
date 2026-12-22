@@ -112,3 +112,8 @@ clip is committed in `raw/`, so the pipeline needs no network after that.
 - `summary.json` — the run record quoted above
 - `annotated.mp4`, `heatmap.png`, `trajectories.png`, `players_over_time.png` — the outputs
 - `counts.npy` — tracked players per processed frame, the series behind `players_over_time.png`
+## Licence
+
+MIT, Copyright (c) 2026 Mohamed Ouda. See `LICENSE`. That covers the code in this repo, not the clip.
+
+`raw/clip.mp4` stays under CC BY-SA 4.0: "Match de football France-Allemagne - 16 octobre 2018 - Phase de jeu (1)" by *Like tears in rain*, via Wikimedia Commons. Any reuse or redistribution of the clip keeps that licence and that attribution.
