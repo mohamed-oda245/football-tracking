@@ -7,12 +7,12 @@ model key and no paid service. Every number below comes from the committed run:
 
 ## The clip and its licence
 
-`raw/clip.ogv` — "Match de football France-Allemagne - 16 octobre 2018 - Phase
+`raw/clip.mp4` — "Match de football France-Allemagne - 16 octobre 2018 - Phase
 de jeu (1)", uploaded to Wikimedia Commons by the user *Like tears in rain*,
 licensed **CC BY-SA 4.0**, own work. Source:
 <https://commons.wikimedia.org/wiki/File:Match_de_football_France-Allemagne_-_16_octobre_2018_-_Phase_de_jeu_(1).ogv>
 
-1920x1080, 30 fps, 17.4 seconds. The file committed here is that original
+1920x1080, 30 fps, 16.93 seconds. The file committed here is that original
 re-encoded to H.264 (508 frames, 9 MB instead of 42 MB) with no cropping and no
 frame-rate change; the licence and the attribution below cover the re-encode. It is a France v Germany Nations
 League match filmed from the stand, so the pitch is a band across the lower half
@@ -86,6 +86,10 @@ and one id per tracked player.
   to 640 px runs at about 2x that speed and misses more small players; the
   tradeoff is measured in the two runs behind this README, and 960 was chosen
   for recall.
+- **One run, not a fresh re-run.** The numbers above come from the committed
+  artefacts and the run's own `summary.json`. The pipeline was not re-executed
+  for publication, so this is the record of one run checked against its
+  outputs, not a second run that reproduced them.
 
 ## Reproduce
 
