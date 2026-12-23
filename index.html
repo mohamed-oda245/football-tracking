@@ -8,14 +8,16 @@
   body { margin: 0; background: #0d1117; color: #e6edf3; font: 16px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; }
   main { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
   h1 { font-size: 28px; margin: 0 0 8px; }
+  p { max-width: 72ch; }
   p.lead { color: #9da7b3; margin: 0 0 32px; }
   h2 { font-size: 18px; margin: 40px 0 12px; color: #e6edf3; }
   img { width: 100%; height: auto; border: 1px solid #30363d; border-radius: 8px; display: block; }
   video { width: 100%; border: 1px solid #30363d; border-radius: 8px; display: block; }
   table { border-collapse: collapse; width: 100%; margin: 8px 0 0; font-size: 15px; }
-  td { padding: 6px 0; border-bottom: 1px solid #21262d; }
-  td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-  .note { color: #9da7b3; font-size: 14px; margin-top: 12px; }
+  th, td { padding: 6px 0; border-bottom: 1px solid #21262d; }
+  th { text-align: left; font-weight: 400; color: #9da7b3; }
+  td { text-align: right; font-variant-numeric: tabular-nums; }
+  .note { color: #9da7b3; font-size: 14px; margin-top: 12px; max-width: 72ch; }
   a { color: #58a6ff; }
 </style>
 </head>
@@ -39,13 +41,14 @@
 
   <h2>The numbers behind the pictures</h2>
   <table>
-    <tr><td>frames processed</td><td>254 of 508 (every 2nd frame)</td></tr>
-    <tr><td>detections kept after the gates</td><td>3,818</td></tr>
-    <tr><td>tracks written</td><td>56</td></tr>
-    <tr><td>players tracked per frame, mean</td><td>19.06</td></tr>
-    <tr><td>players tracked per frame, max</td><td>24</td></tr>
-    <tr><td>longest track</td><td>250 of 254 frames</td></tr>
-    <tr><td>throughput, whole pipeline</td><td>9.53 frames/s, 0.64x real time</td></tr>
+    <caption style="text-align: left; color: #9da7b3; padding-bottom: 8px;">The numbers behind the pictures</caption>
+    <tr><th scope="row">frames processed</th><td>254 of 508 (every 2nd frame)</td></tr>
+    <tr><th scope="row">detections kept after the gates</th><td>3,818</td></tr>
+    <tr><th scope="row">tracks written</th><td>56</td></tr>
+    <tr><th scope="row">players tracked per frame, mean</th><td>19.06</td></tr>
+    <tr><th scope="row">players tracked per frame, max</th><td>24</td></tr>
+    <tr><th scope="row">longest track</th><td>250 of 254 frames</td></tr>
+    <tr><th scope="row">throughput, whole pipeline</th><td>9.53 frames/s, 0.64x real time</td></tr>
   </table>
   <p class="note">No pitch calibration, so every distance in this run is in pixels of the 1920x1080 frame, not metres. No ground truth, so no MOTA or IDF1: tracker quality is described by continuity, not by accuracy against an annotation. One clip, one camera, one match. The repository README states the rest of the limits, including that this is one run and not a fresh re-run.</p>
 
