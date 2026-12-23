@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>football-tracking: one run, in pictures</title>
+<style>
+  body { margin: 0; background: #0d1117; color: #e6edf3; font: 16px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  p.lead { color: #9da7b3; margin: 0 0 32px; }
+  h2 { font-size: 18px; margin: 40px 0 12px; color: #e6edf3; }
+  img { width: 100%; height: auto; border: 1px solid #30363d; border-radius: 8px; display: block; }
+  video { width: 100%; border: 1px solid #30363d; border-radius: 8px; display: block; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 0; font-size: 15px; }
+  td { padding: 6px 0; border-bottom: 1px solid #21262d; }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .note { color: #9da7b3; font-size: 14px; margin-top: 12px; }
+  a { color: #58a6ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>football-tracking: one run, in pictures</h1>
+  <p class="lead">Player detection and tracking on a real football clip, on CPU, with no GPU and no model key. Everything on this page comes from the committed run in the repository: <code>summary.json</code>, <code>detections.csv</code>, <code>tracks.csv</code> and the figures.</p>
+
+  <h2>The run, drawn on the clip</h2>
+  <video src="annotated.mp4" controls preload="metadata" poster="heatmap.png"></video>
+  <p class="note">The same run drawn on the video: one box and one id per tracked player.</p>
+
+  <h2>Heat map</h2>
+  <img src="heatmap.png" alt="Heat map of tracked player positions over the clip">
+
+  <h2>Trajectories</h2>
+  <img src="trajectories.png" alt="Trajectories of the tracked players">
+
+  <h2>Players tracked per frame</h2>
+  <img src="players_over_time.png" alt="Players tracked per frame over the clip">
+
+  <h2>The numbers behind the pictures</h2>
+  <table>
+    <tr><td>frames processed</td><td>254 of 508 (every 2nd frame)</td></tr>
+    <tr><td>detections kept after the gates</td><td>3,818</td></tr>
+    <tr><td>tracks written</td><td>56</td></tr>
+    <tr><td>players tracked per frame, mean</td><td>19.06</td></tr>
+    <tr><td>players tracked per frame, max</td><td>24</td></tr>
+    <tr><td>longest track</td><td>250 of 254 frames</td></tr>
+    <tr><td>throughput, whole pipeline</td><td>9.53 frames/s, 0.64x real time</td></tr>
+  </table>
+  <p class="note">No pitch calibration, so every distance in this run is in pixels of the 1920x1080 frame, not metres. No ground truth, so no MOTA or IDF1: tracker quality is described by continuity, not by accuracy against an annotation. One clip, one camera, one match. The repository README states the rest of the limits, including that this is one run and not a fresh re-run.</p>
+
+  <p class="note">Clip: <a href="https://commons.wikimedia.org/wiki/File:Match_de_football_France-Allemagne_-_16_octobre_2018_-_Phase_de_jeu_(1).ogv">France v Germany, 16 October 2018</a>, uploaded by <em>Like tears in rain</em>, CC BY-SA 4.0, re-encoded here without cropping or frame-rate change. Code in the repository is MIT.</p>
+</main>
+</body>
+</html>
