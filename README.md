@@ -1,5 +1,7 @@
 # football-tracking
 
+[![checks](https://github.com/mohamed-oda245/football-tracking/actions/workflows/checks.yml/badge.svg)](https://github.com/mohamed-oda245/football-tracking/actions/workflows/checks.yml)
+
 Player detection and tracking on a real football clip, on CPU, with no GPU, no
 model key and no paid service. Every number below comes from the committed run:
 `detections.csv` (every raw detection), `tracks.csv` (every tracked position),
@@ -63,6 +65,12 @@ separate from it.
 
 `annotated.mp4` is the same run drawn on the video: 1280x720, 15 fps, one box
 and one id per tracked player.
+
+## The table is checked
+
+`tests/test_summary.py` compares every row of the table above with the committed `summary.json`, checks the summary against itself (kept detections per processed frame, tracks written no more than tracks created, the real-time factor from the stride, the longest track inside the clip), and confirms each number still appears in this README. `.github/workflows/checks.yml` runs it on every push. It does not re-run the pipeline: that needs torch and the video, and the run behind these numbers is the committed one.
+
+Before the badge went up the check was shown to fail: `tracks_written` changed from 56 to 57 in `summary.json` failed "tracks written", with the README left untouched. The break sat in the run's record, not in a number the check also holds.
 
 ## What this does not establish
 
